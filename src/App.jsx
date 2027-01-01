@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 
 const MONTHS = [
@@ -61,158 +61,6 @@ const APP_CSS = `
     --red-date: #fee2e2;
     --red-date-strong: #dc2626;
     --red-date-border: #fca5a5;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    background: linear-gradient(180deg, #fbf8f3 0%, #f1ebe2 100%);
-  }
-
-  .ferie-shell {
-    max-width: 1680px;
-    margin: 0 auto;
-    padding: 18px;
-  }
-
-  .ferie-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-  }
-
-  .hero-card {
-    padding: 20px;
-    margin-bottom: 14px;
-  }
-
-  .hero-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .brand-box {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .brand-logo {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    border-radius: 16px;
-    border: 1px solid var(--line-2);
-    background: #fff;
-    padding: 8px;
-    flex: 0 0 auto;
-  }
-
-  .brand-title {
-    margin: 0;
-    font-size: 34px;
-    line-height: 1.03;
-    letter-spacing: -.02em;
-    display: flex;
-    align-items: baseline;
-    gap: 0;
-    flex-wrap: wrap;
-  }
-
-  .brand-title-main {
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .brand-title-dot {
-    display: inline;
-  }
-
-  .brand-title-sub {
-    font-weight: 700;
-  }
-
-  .hero-side {
-    display: grid;
-    gap: 10px;
-    grid-template-columns: repeat(2, minmax(160px, 1fr));
-    min-width: min(100%, 400px);
-  }
-
-  .mini-stat {
-    padding: 12px 14px;
-    border-radius: 18px;
-    border: 1px solid var(--line-2);
-    background: var(--panel-soft);
-  }
-
-  .mini-stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-  }
-
-  .mini-stat-value {
-    margin-top: 7px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .tabs-card,
-  .toolbar-card,
-  .legend-card,
-  .month-banner {
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-
-  .tab-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--text);
-    padding: 10px 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .mobile-rotate-hint {
-    display: none;
-    margin-bottom: 14px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    border: 1px solid #edd8aa;
-    background: #fff5d9;
-    color: #7b5d16;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .toolbar-grid {
-    display: grid;
-    gap: 12px;
-    grid-template-columns: 2.2fr 1fr 150px 200px;
-    align-items: end;
   }
 
   .control label {
@@ -299,16 +147,6 @@ const APP_CSS = `
     gap: 8px;
   }
 
-  .calendar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-  }
-
   .legend-chip {
     display: inline-flex;
     align-items: center;
@@ -318,42 +156,6 @@ const APP_CSS = `
     border: 1px solid var(--line);
     background: #fff;
     font-size: 13px;
-  }
-
-  .month-banner {
-    background: linear-gradient(180deg, #fffdfa 0%, #f8f2e8 100%);
-  }
-
-  .month-banner-grid {
-    display: grid;
-    gap: 12px;
-    grid-template-columns: 180px 180px 150px minmax(240px, 1fr) 160px 160px;
-    align-items: end;
-  }
-
-  .month-current {
-    padding: 12px 16px;
-    border-radius: 18px;
-    border: 1px solid #ead5aa;
-    background: #fff4d8;
-    min-height: 62px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .month-current-label {
-    color: #8a6b22;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-  }
-
-  .month-current-value {
-    margin-top: 6px;
-    font-size: 22px;
-    font-weight: 800;
-    color: #62460b;
   }
 
   .notice {
@@ -407,184 +209,6 @@ const APP_CSS = `
 
   .table-wrap {
     overflow: auto;
-  }
-
-  .table {
-    width: 100%;
-    min-width: 1060px;
-    border-collapse: collapse;
-    background: #fff;
-  }
-
-  .table th,
-  .table td {
-    border-bottom: 1px solid #eadfd1;
-    border-right: 1px solid #f0e8de;
-    text-align: center;
-    padding: 4px 4px;
-  }
-
-  .table td:not(.name-cell) {
-    padding: 2px 0;
-  }
-
-  .table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #faf5ee;
-    font-size: 11px;
-  }
-
-  .table tbody tr:nth-child(odd) { background: #fffdfb; }
-  .table tbody tr:hover { background: #fff8ee; }
-
-  .table .name-cell,
-  .table .name-cell-head {
-    position: sticky;
-    left: 0;
-    z-index: 6;
-    background: inherit;
-    text-align: left;
-    min-width: 220px;
-    max-width: 220px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 8px 10px;
-  }
-
-  .table .name-cell-head {
-    background: #f5efe7;
-  }
-
-  .day-head { min-width: 46px; }
-  .day-num {
-    display: block;
-    font-size: 12px;
-    color: var(--text);
-    font-weight: 700;
-  }
-
-  .day-name {
-    display: block;
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .is-rest-day {
-    background: var(--monday) !important;
-  }
-
-  .is-red-date {
-    background: var(--red-date) !important;
-    box-shadow: inset 2px 0 0 var(--red-date-border), inset -2px 0 0 var(--red-date-border);
-  }
-
-  .red-date-head {
-    background: var(--red-date-strong) !important;
-    color: #fff !important;
-    box-shadow: inset 2px 0 0 #991b1b, inset -2px 0 0 #991b1b;
-  }
-
-  .red-date-head .day-num,
-  .red-date-head .day-name {
-    color: #fff !important;
-  }
-
-  .red-date-legend {
-    background: var(--red-date) !important;
-    border-color: var(--red-date-border) !important;
-    color: #991b1b !important;
-  }
-
-  .cell-wrap {
-    position: relative;
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .cell-chip,
-  .cell-button {
-    min-width: 38px;
-    width: calc(100% - 6px);
-    height: 28px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-    position: relative;
-    gap: 2px;
-  }
-
-  .cell-button {
-    cursor: pointer;
-    background: transparent;
-  }
-
-  .compact .table .name-cell,
-  .compact .table .name-cell-head {
-    min-width: 170px;
-    max-width: 170px;
-    font-size: 12px;
-    padding: 6px 8px;
-  }
-
-  .compact .day-head { min-width: 36px; }
-
-  .compact .cell-chip,
-  .compact .cell-button {
-    min-width: 31px;
-    height: 24px;
-    font-size: 11px;
-    border-radius: 8px;
-  }
-
-  .compact .day-name { display: none; }
-
-  .code-empty { background: #f8f5f1; color: #a39a90; border-color: #ebe2d8; }
-  .code-F { background: #22c55e; color: #ffffff; border-color: #15803d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .code-P { background: rgba(56,189,248,.16); color: #0c6f8e; border-color: rgba(56,189,248,.28); }
-  .vacation-strong { background: #22c55e !important; color: #fff !important; border-color: #15803d !important; }
-  .vacation-fill { width: calc(100% - 2px); min-width: calc(100% - 2px); border-radius: 8px; }
-  .cell-link-left { margin-left: -1px; width: calc(100% + 1px); min-width: calc(100% + 1px); border-top-left-radius: 8px; border-bottom-left-radius: 8px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-  .cell-link-right { margin-right: -1px; width: calc(100% + 1px); min-width: calc(100% + 1px); border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-  .cell-link-left.cell-link-right { margin-left: -1px; margin-right: -1px; width: calc(100% + 2px); min-width: calc(100% + 2px); border-radius: 0; }
-  .vacation-join-shadow { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 1px rgba(34,197,94,.08); }
-  .code-M { background: rgba(239,68,68,.14); color: #af2c2c; border-color: rgba(239,68,68,.25); }
-  .code-R { background: rgba(34,197,94,.14); color: #1f7a43; border-color: rgba(34,197,94,.25); }
-  .code-AS { background: rgba(168,85,247,.15); color: #7a3cc2; border-color: rgba(168,85,247,.25); }
-
-  .note-dot {
-    position: absolute;
-    top: 2px;
-    right: 3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #7c3aed;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.9);
-  }
-
-  .note-mobile-badge {
-    display: none;
-    font-size: 9px;
-    line-height: 1;
-    margin-left: 2px;
-    color: #7c3aed;
-  }
-
-  .footer-note {
-    color: var(--muted);
-    margin-top: 12px;
-    line-height: 1.55;
-    font-size: 13px;
   }
 
   .editor-overlay {
@@ -797,46 +421,203 @@ const APP_CSS = `
     }
   }
 
-  @media (max-width: 1250px) {
-    .toolbar-grid { grid-template-columns: 1fr 1fr; }
-    .month-banner-grid { grid-template-columns: 1fr 1fr; }
-    .summary-grid { grid-template-columns: 1fr 1fr; }
+  .ferie-shell {
+    --ink: #3e3027;
+    --earth: #754729;
+    --sage: #26594c;
+    --line: #dedad2;
+    --soft: #efece6;
+    --muted: #71695f;
+    --accent: var(--earth);
+    --accent-2: #57321e;
+    --green: var(--sage);
+    color: var(--ink);
+    max-width: 1680px;
+    margin: auto;
+    padding: 0 clamp(16px, 3vw, 56px) 28px;
+    font: 14px/1.35 "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
+  body { margin: 0; background: #f9f7f2; }
+  .ferie-card { background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 14px #4e391709; }
+  .ferie-shell button { cursor: pointer; touch-action: manipulation; }
+  .ferie-shell button:disabled { opacity: .6; cursor: default; }
+  .ferie-shell :focus-visible { outline: 2px solid #337562; outline-offset: -2px; }
+  .ferie-shell button:not(.button, .quick-code-btn) { border: 0; background: transparent; color: inherit; padding: 0; }
+  .mast, .tools, .tool, .period, .date-nav, .arrows, .month-title, .month-title label,
+  .density, .density button, .tabs, .filters, .bar, .departments, .find, .key, .key span, .group div, .week-nav {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mast { gap: 18px; border-bottom: 1px solid var(--line); min-height: 76px; }
+  .mast img { width: 66px; height: 66px; object-fit: contain; mix-blend-mode: multiply; }
+  .mast h1 { font: 600 21px/1.1 Georgia, serif; margin: 0; padding-left: 18px; border-left: 1px solid #cfc5b9; }
+  .mast .tools { margin-left: auto; }
+  .sync { font-size: 13px; color: var(--muted); margin-right: 8px; }
+  .ferie-shell button.tool, .find, .person {
+    justify-content: center; background: #fff; padding: 0 13px; border-radius: 10px;
+    border: 1px solid var(--line); min-height: 38px; font-size: 13px; font-weight: 600;
+  }
+  .ferie-shell button.tool:has(svg:only-child) { padding: 0 10px; }
+  .ferie-shell button.tool:hover, .ferie-shell button.tool[aria-expanded=true] { background: #f0ece4; }
+  .ferie-shell button.print { background: var(--sage); color: white; border-color: var(--sage); }
+  .ferie-shell button.print:hover { background: #174437; }
+  .period, .filters, .week-nav { justify-content: space-between; }
+  .period { margin: 22px 0 18px; flex-wrap: wrap; }
+  .date-nav { gap: 24px; }
+  .month-title, .month-title input { font: 36px/1.2 Georgia, serif; letter-spacing: -.03em; }
+  .month-title label { position: relative; gap: 4px; }
+  .month-title select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .month-title label:focus-within { outline: 2px solid var(--sage); }
+  .month-title input { color: #94785e; width: 2.45em; background: transparent; border: 0; padding: 0; }
+  .month-title input::-webkit-inner-spin-button { display: none; }
+  .arrows { gap: 5px; }
+  .density { background: #eae6de; padding: 3px; border-radius: 11px; gap: 2px; }
+  .ferie-shell .density button, .ferie-shell .departments button, .ferie-shell .tabs button {
+    border-radius: 8px; padding: 0 13px; min-height: 32px; font-size: 13px; font-weight: 600; color: #695f54;
+  }
+  .ferie-shell .density button[aria-pressed=true] { color: var(--ink); background: white; box-shadow: 0 1px 4px #40240e1a; }
+  .bar, .admin-box, .legend-card { padding: 15px 18px; }
+  .admin-box, .tabs, .legend-card { margin: 14px 0; }
+  .tabs { flex-wrap: wrap; }
+  .filters { width: 100%; }
+  .departments { gap: 4px; }
+  .ferie-shell .departments button:hover, .ferie-shell .tabs button:hover { background: var(--soft); }
+  .ferie-shell .departments button[aria-pressed=true], .ferie-shell .tabs button[aria-pressed=true] { background: var(--ink); color: white; }
+  .find { color: var(--muted); background: #fbfaf8; min-width: 0; }
+  .find input { border: none; background: transparent; min-width: 0; width: 190px; color: var(--ink); font-weight: 400; }
+  .find:focus-within { border-color: var(--sage); }
+  .find input:focus { outline: 0; }
+  .planner { overflow: hidden; }
+  .key { flex-wrap: wrap; padding: 0 20px 14px; gap: 8px 18px; font-size: 12px; color: #5b554f; }
+  .key span { gap: 6px; }
+  .key b, .personal b { display: grid; place-items: center; font-size: 11px; border-radius: 5px; min-width: 21px; height: 21px; }
+  .key b.blocked { border: 1px solid #edada7; }
+  .scroll {
+    position: relative; overflow: auto; max-height: max(66dvh, 300px);
+    --name: 186px; --unit: 46px; --row: 49px; container-type: inline-size;
+  }
+  .compact .scroll { --unit: 30px; --row: 36px; --name: 172px; }
+  .plan { border-spacing: 0; width: 100%; text-align: center; font-size: 13px; }
+  .plan th, .plan td { padding: 0; border-top: 1px solid var(--soft); background: white; }
+  .plan td, .plan thead th:not(.frozen) { min-width: var(--unit); border-left: 1px solid var(--soft); }
+  .plan .frozen, .group div { position: sticky; left: 0; width: var(--name); min-width: var(--name); max-width: var(--name); text-align: left; padding: 0 14px; z-index: 2; overflow-wrap: anywhere; }
+  .plan .frozen { font-weight: 600; box-shadow: 1px 0 #e1dcd3; }
+  .plan thead th { position: sticky; top: 0; z-index: 3; background: #fcfbf8; padding: 7px 0; }
+  .plan thead .frozen { z-index: 4; color: var(--muted); }
+  .plan small, .personal small { color: var(--muted); font-weight: 500; display: block; font-size: 11px; }
+  .plan .monday { border-left-color: #d3cbbe; }
+  .plan thead span, .personal button span { display: grid; place-items: center; margin: 2px auto 0; width: 24px; height: 24px; border-radius: 50%; font-weight: 650; }
+  .plan .today span, .personal .today span { background: #a44c27; color: white; }
+  .plan td.today { box-shadow: inset 1px 0 #cd895f, inset -1px 0 #cd895f; background-color: #fffbf3; }
+  .plan .group th { background: #f3efe7; color: #694328; }
+  .group div { min-height: 32px; font-size: 13px; font-weight: 700; }
+  .group span { font-size: 11px; color: #6a5946; background: #e8dfd0; border-radius: 8px; padding: 0 5px; }
+  .plan td { height: var(--row); padding: 3px 2px; }
+  .ferie-shell button.day { position: relative; display: block; width: 100%; height: calc(var(--row) - 6px); border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .plan td.rest, .key b.rest, .personal button.rest {
+    background-image: repeating-linear-gradient(135deg,#ebe8e1 0 1px,transparent 1px 5px);
+    background-color: #f7f5f0;
+  }
+  .plan .blocked, .plan td.blocked, .key .blocked, .personal button.blocked { background-color: #fff0ee; }
+  .plan thead .blocked, .plan .blocked small, .personal button.blocked { color: #a12e28; }
+  .plan thead .blocked, .personal button.blocked { box-shadow: inset 0 3px #d06960; }
+  .ferie-shell .code-F, .ferie-shell button.day.code-F { background: #30765f; color: white; }
+  .ferie-shell .code-P, .ferie-shell button.day.code-P { background: #d9eafb; color: #184e89; }
+  .ferie-shell .code-M, .ferie-shell button.day.code-M { background: #ffded7; color: #9c3220; }
+  .ferie-shell .code-R, .ferie-shell button.day.code-R { background: #f6e5bb; color: #785311; }
+  .ferie-shell .code-AS, .ferie-shell button.day.code-AS { background: #ebe2f6; color: #623791; }
+  .ferie-shell button.day.join-left { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .ferie-shell button.day.join-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .plan td:has(.join-left) { padding-left: 0; }
+  .ferie-shell button.day.join-left::before { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 1px; background: inherit; }
+  .plan td:has(.join-right) { padding-right: 0; }
+  .dot { display: block; border-radius: 50%; width: 7px; height: 7px; background: #52398d; box-shadow: 0 0 0 1px white; }
+  button .dot { position: absolute; top: 3px; right: 3px; }
+  .day:hover, .personal button:hover { outline: 2px solid #aa7645; outline-offset: -1px; }
+  .plan tbody tr:hover .frozen { background: #f8f6f1; }
+  .quick-code-btn.active { outline: 2px solid var(--sage); }
+  .quick-code-btn.code-empty { background: #fff; color: var(--text); }
+  .editor-modal { width: min(100%, 600px); }
+  .empty-state .tool { margin: 12px auto; }
 
   @media (max-width: 860px) {
-    .ferie-shell { padding: 12px; }
-    .brand-title {
-      display: block;
-      font-size: 0;
-      line-height: 1.05;
+    .range-row, .summary-grid, .red-date-form, .red-date-row { grid-template-columns: 1fr; }
+    .quick-code-grid { grid-template-columns: repeat(3, 1fr); }
+    .date-nav { gap: 8px; }
+    .period { gap: 12px; }
+    .actions { margin-left: auto; }
+  }
+  @media (max-width: 700px) {
+    .ferie-shell { padding: 0 10px 24px; }
+    .mast { min-height: 56px; gap: 10px; }
+    .mast img { width: 49px; height: 49px; }
+    .mast h1 { font-size: 19px; padding-left: 10px; }
+    .tools { gap: 5px; }
+    .mast .tools { flex-wrap: wrap; justify-content: flex-end; }
+    .sync { display: none; }
+    .mobile-status { font-size: 13px; color: var(--sage); padding: 8px 0; }
+    .ferie-shell button.tool { font-size: 12px; min-height: 38px; padding: 0 9px; gap: 5px; }
+    .ferie-shell button.tool:has(svg:only-child) { padding: 0 9px; }
+    .period { margin: 12px 0; gap: 10px; }
+    .date-nav, .actions, .filters { width: 100%; justify-content: space-between; }
+    .arrows { gap: 3px; }
+    .month-title, .month-title input { font-size: clamp(20px, 6.5vw, 29px); }
+    .month-title, .month-title label { gap: 3px; }
+    .month-title input { width: 2.2em; }
+    .density { margin-right: auto; }
+    .ferie-shell .density button { padding: 0 9px; gap: 5px; font-size: 12px; min-height: 34px; }
+    .planner { border-radius: 12px; }
+    .bar { padding: 8px; }
+    .filters { flex-wrap: wrap; gap: 8px; }
+    .departments { width: 100%; }
+    .ferie-shell .departments button, .ferie-shell .tabs button { flex: 1; min-height: 36px; padding: 0 5px; font-size: 13px; }
+    .person, .find { width: 100%; height: 40px; font-size: 16px; }
+    .person { min-width: 0; color: var(--ink); }
+    .find input { width: 100%; }
+    .find input::placeholder { font-size: 14px; }
+    .key { display: none; padding: 5px 10px 12px; gap: 7px 12px; }
+    .key.expanded { display: flex; }
+    .ferie-shell .scroll {
+      --name: clamp(95px, 29vw, 150px); --row: 44px;
+      scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--name); max-height: 70dvh;
     }
-    .brand-title-main {
-      display: block;
-      font-size: 28px;
-      line-height: 1;
-      margin-bottom: 4px;
+    .plan { table-layout: auto; width: auto; }
+    .plan td, .plan thead th:not(.frozen) {
+      --col: calc((100cqw - var(--name)) / 7);
+      min-width: var(--col); width: var(--col); max-width: var(--col);
     }
-    .brand-title-dot { display: none; }
-    .brand-title-sub {
-      display: block;
-      font-size: 22px;
-      line-height: 1.05;
-      font-weight: 700;
-      text-transform: none;
-    }
-    .hero-side { grid-template-columns: 1fr; width: 100%; }
-    .toolbar-grid,
-    .month-banner-grid,
-    .range-row,
-    .summary-grid,
-    .red-date-form,
-    .red-date-row { grid-template-columns: 1fr; }
-    .mobile-rotate-hint { display: block; }
-    .note-mobile-badge { display: inline; }
-    .note-dot { width: 10px; height: 10px; top: 1px; right: 1px; }
-    .cell-link-left { margin-left: -2px; width: calc(100% + 2px); min-width: calc(100% + 2px); }
-    .cell-link-right { margin-right: -2px; width: calc(100% + 2px); min-width: calc(100% + 2px); }
-    .cell-link-left.cell-link-right { width: calc(100% + 4px); min-width: calc(100% + 4px); }
+    .plan thead th:not(.frozen) { scroll-snap-align: start; }
+    .plan .frozen, .group div { padding: 0 7px; }
+    .group div { gap: 5px; font-size: 12px; }
+    .plan thead th { padding: 4px 0; }
+    .ferie-shell .week-nav button { width: 48%; height: 36px; border: 1px solid var(--line); background: white; border-radius: 9px; display: grid; place-items: center; }
+    .ferie-shell button.pick-name { width: 100%; min-height: 44px; font-weight: 600; text-align: left; font-size: 12px; line-height: 1.25; color: var(--sage); overflow-wrap: anywhere; }
+    .plan small { font-size: 11px; }
+    .find input { font-size: 16px; }
+    .ferie-shell button.pick-name { font-size: 13px; }
+    .personal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 0 7px 10px; }
+    .personal small { text-align: center; padding: 8px 0; }
+    .ferie-shell .personal button { position: relative; border-radius: 8px; border: 1px solid var(--soft); min-height: 59px; display: grid; place-items: center; }
+    .personal b { margin-bottom: 4px; }
+    .personal b.code-empty { background: transparent; }
+    .editor-overlay { padding: 8px; align-items: flex-end; }
+    .editor-modal { max-height: 92dvh; padding: 15px; border-radius: 18px; }
+    .input, .select, .textarea, .admin-input { font-size: 16px; }
+    .group div svg { flex-shrink: 0; }
+  }
+  @media (max-width: 368px) {
+    .ferie-shell { padding-inline: 5px; }
+    .month-title, .month-title input { font-size: 19px; }
+    .plan small { font-size: 10px; }
+    .density svg, .group svg, .month-title svg { display: none; }
+    .ferie-shell .scroll { --name: 89px; }
+    .ferie-shell .departments button { font-size: 12px; }
+    .group div { padding: 0 5px; }
+  }
+  @media print {
+    .scroll { max-height: none; overflow: visible; }
+    .ferie-shell .scroll { --name: 120px; --unit: 20px; }
+    .plan, .personal { print-color-adjust: exact; }
   }
 `
 
@@ -1010,13 +791,6 @@ function patchEntriesMap(current, keys, nextValue) {
   return copy
 }
 
-function getNameFontSize(name, compact) {
-  const length = String(name || '').length
-  if (length > 30) return compact ? '10px' : '11px'
-  if (length > 24) return compact ? '11px' : '12px'
-  return compact ? '12px' : '13px'
-}
-
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -1137,6 +911,36 @@ function buildPrintHtml({ monthLabel, grouped, monthDays, entries, redDatesByDat
     </html>
   `
 }
+
+function titleCase(name) {
+  return name[0] + name.slice(1).toLowerCase()
+}
+
+function dayLabel(employee, dateLabel, entry, rest, red) {
+  return [employee.name, dateLabel, entry.code && getCodeLabel(entry.code),
+    rest && 'Riposo standard', red && 'Data rossa', entry.note && 'Nota presente'].filter(Boolean).join(', ')
+}
+
+const ICONS = {
+  left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', down: 'M5 9l7 7 7-7',
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  refresh: 'M20 6v5h-5M4 18v-5h5M4 9a8 8 0 0 1 15-1l1 3M4 13l1 3a8 8 0 0 0 15-1',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  exit: 'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',
+  print: 'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',
+  grid: 'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16',
+  detail: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15h3',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5',
+  CUCINA: 'M6 17v-4a4 4 0 0 1 1-8 6 6 0 0 1 10 0 4 4 0 0 1 1 8v8H6zM6 17h12',
+  SALA: 'M3 3v6a3 3 0 0 0 6 0V3M6 3v18M19 21V3c-3 1-5 5-5 11h5',
+  PIZZERIA: 'M3 21 9 3a15 15 0 0 1 12 12L3 21zM8 7a11 11 0 0 1 9 9M10 12h.2M12 15h.2',
+}
+
+function Icon({ name }) {
+  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name]} /></svg>
+}
+
 
 export default function App() {
   const now = new Date()
@@ -1882,299 +1686,286 @@ export default function App() {
     }
   }
 
+  const calendarVisible = !isAdmin || activeAdminView === 'calendar'
+  const todayKey = fmtDateKey(now)
+  const calendarRef = useRef(null)
+  const lastWeek = useRef(null)
+  const [jump, setJump] = useState(0)
+  const [legendOpen, setLegendOpen] = useState(false)
+  const hasRows = filteredEmployees.length > 0
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  const [personal, setPersonal] = useState(false)
+  const [selectedId, setSelectedId] = useState('')
+  const individual = phone && personal && hasRows
+  const person = filteredEmployees.find(row => String(row.id) === selectedId) || filteredEmployees[0]
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 700px)')
+    const update = () => setPhone(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  function showPersonalMonth(id) {
+    const box = calendarRef.current
+    if (box) lastWeek.current = { year, month: monthIndex, jump, left: box.scrollLeft, top: box.scrollTop }
+    if (id != null) setSelectedId(String(id))
+    setPersonal(true)
+  }
+
+  function moveWeek(direction) {
+    const box = calendarRef.current
+    if (!box) return
+    const width = box.querySelector('thead th:nth-child(2)').getBoundingClientRect().width
+    box.scrollLeft += direction * 7 * width
+  }
+
+  const days = monthDays.map(date => {
+    const key = fmtDateKey(date)
+    const red = isRedDate(key)
+    const today = key === todayKey
+    const classes = [red && 'blocked', today && 'today', date.getDay() === 1 && 'monday'].filter(Boolean).join(' ')
+    return { date, key, red, today, classes, dateLabel: formatItalianDateKey(key) }
+  })
+
+  useEffect(() => {
+    const box = calendarRef.current
+    if (!box) return
+    const previous = lastWeek.current
+    if (phone && previous && previous.month === monthIndex && previous.year === year && previous.jump === jump) {
+      box.scrollLeft = previous.left
+      box.scrollTop = previous.top
+      lastWeek.current = null
+      return
+    }
+    lastWeek.current = null
+    const target = box.querySelector('thead .today')
+    const frozen = box.querySelector('thead th').offsetWidth
+    box.scrollLeft = target ? target.offsetLeft - frozen - (box.clientWidth - frozen - target.offsetWidth) / 2 : 0
+  }, [calendarVisible, monthIndex, year, jump, compactView, hasRows, todayKey, phone, individual])
+
+  const filters = (
+    <div className="filters">
+      <div className="departments" role="group" aria-label="Filtra per reparto">
+        {['TUTTI', ...DEPARTMENTS].map(dep => (
+          <button key={dep} aria-pressed={departmentFilter === dep}
+            onClick={() => setDepartmentFilter(dep)}>{titleCase(dep)}</button>
+        ))}
+      </div>
+      <label className="find"><Icon name="search" />
+        <input type="search" aria-label="Cerca dipendente" placeholder="Cerca dipendente" value={search}
+          onChange={e => setSearch(e.target.value)} />
+      </label>
+    </div>
+  )
+
   return (
     <div className={`ferie-shell ${compactView ? 'compact' : ''}`}>
       <style>{APP_CSS}</style>
-
-      <div className="mobile-rotate-hint">
-        Per leggere meglio il calendario da telefono, ti consiglio la visualizzazione <strong>orizzontale</strong>.
-      </div>
-
-      <section className="ferie-card hero-card">
-        <div className="hero-top">
-          <div className="brand-box">
-            {logoVisible ? (
-              <img
-                src={LOGO_SRC}
-                alt="Logo Amici Miei"
-                className="brand-logo"
-                onError={() => setLogoVisible(false)}
-              />
-            ) : null}
-
-            <div>
-              <h1 className="brand-title">
-                <span className="brand-title-main">PIANO FERIE</span>
-                <span className="brand-title-dot"> · </span>
-                <span className="brand-title-sub">Amici Miei</span>
-              </h1>
-            </div>
-          </div>
-
-          <div className="hero-side">
-            <MiniStat label="Modalità" value={isAdmin ? 'Admin' : 'Dipendente'} />
-            <MiniStat label="Stato" value={loading ? 'Caricamento...' : saving ? 'Salvataggio...' : status} />
-            <MiniStat label="Anno" value={String(year)} />
-            <MiniStat label="Vista" value={compactView ? 'Compatta' : 'Dettagliata'} />
-          </div>
+      <header className="mast">
+        {logoVisible ? <img src={LOGO_SRC} alt="Amici Miei" onError={() => setLogoVisible(false)} /> : null}
+        <h1>Piano ferie{!logoVisible && ' · Amici Miei'}</h1>
+        <div className="tools no-print">
+          <span role="status" className="sync">{loading ? 'Caricamento…' : saving ? 'Salvataggio…' :
+            isAdmin && !error ? status : ''}</span>
+          <button className="tool" aria-label="Ricarica pagina" title="Ricarica pagina" disabled={saving}
+            onClick={() => window.location.reload()}><Icon name="refresh" /></button>
+          {isAdmin ? (
+            <button className="tool" onClick={handleLogout} disabled={saving}><Icon name="exit" />Esci admin</button>
+          ) : (
+            <button className="tool" aria-expanded={showAdminBox} onClick={() => setShowAdminBox(v => !v)}>
+              <Icon name="lock" />Admin
+            </button>
+          )}
         </div>
-      </section>
-
-      {isAdmin ? (
-        <section className="ferie-card tabs-card no-print">
-          <div className="tab-row">
-            <button className={`tab-btn ${activeAdminView === 'calendar' ? 'active' : ''}`} onClick={() => setActiveAdminView('calendar')}>
-              Calendario
-            </button>
-            <button className={`tab-btn ${activeAdminView === 'employees' ? 'active' : ''}`} onClick={() => setActiveAdminView('employees')}>
-              Dipendenti
-            </button>
-            <button className={`tab-btn ${activeAdminView === 'balances' ? 'active' : ''}`} onClick={() => setActiveAdminView('balances')}>
-              Saldi annuali
-            </button>
-            <button className={`tab-btn ${activeAdminView === 'red-dates' ? 'active' : ''}`} onClick={() => setActiveAdminView('red-dates')}>
-              Date rosse
-            </button>
+      </header>
+      {showAdminBox && !isAdmin ? (
+        <form onSubmit={handleLogin} className="admin-box ferie-card no-print">
+          <div className="control">
+            <label htmlFor="email">Email amministratore</label>
+            <input id="email" className="input" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} />
           </div>
-        </section>
+          <div className="control">
+            <label htmlFor="password">Password</label>
+            <input id="password" className="input" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} />
+          </div>
+          <button className="button green" type="submit" disabled={saving}>Entra</button>
+        </form>
       ) : null}
-
-      <section className="ferie-card toolbar-card no-print">
-        <div className="toolbar-grid">
-          <div className="control">
-            <label>Cerca dipendente</label>
-            <input
-              className="input"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Nome o cognome"
-            />
-          </div>
-
-          <div className="control">
-            <label>Reparto</label>
-            <select className="select" value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)}>
-              <option value="TUTTI">Tutti</option>
-              {DEPARTMENTS.map((dep) => <option key={dep} value={dep}>{dep}</option>)}
-            </select>
-          </div>
-
-          <div className="control">
-            <label>&nbsp;</label>
-            <button className="button secondary" onClick={() => window.location.reload()}>
-              Ricarica pagina
-            </button>
-          </div>
-
-          <div className="control">
-            <label>&nbsp;</label>
-            {!isAdmin ? (
-              <button className="button" onClick={() => setShowAdminBox((v) => !v)}>
-                Area amministratore
-              </button>
-            ) : (
-              <button className="button danger" onClick={handleLogout} disabled={saving}>
-                Esci admin
-              </button>
-            )}
-          </div>
-        </div>
-
-        {showAdminBox && !isAdmin ? (
-          <form onSubmit={handleLogin} className="admin-box">
-            <div className="control">
-              <label>Email admin</label>
-              <input className="input" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="email" />
-            </div>
-            <div className="control">
-              <label>Password</label>
-              <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="password" />
-            </div>
-            <div className="control">
-              <label>&nbsp;</label>
-              <button className="button green" type="submit" disabled={saving}>Entra</button>
-            </div>
-          </form>
-        ) : null}
-      </section>
-
-      {activeAdminView === 'calendar' || !isAdmin ? (
+      {isAdmin && (
+        <nav className="tabs no-print" aria-label="Amministrazione">
+          {Object.entries({ calendar: 'Calendario', employees: 'Dipendenti', balances: 'Saldi annuali', 'red-dates': 'Date rosse' })
+            .map(([key, label]) => <button key={key} aria-pressed={activeAdminView === key}
+              onClick={() => setActiveAdminView(key)}>{label}</button>)}
+        </nav>
+      )}
+      {phone && !error && (loading || saving || (isAdmin && /salvat|rimossa|attivato|copiati/i.test(status))) &&
+        <div className="mobile-status" role="status">{loading ? 'Caricamento…' : saving ? 'Salvataggio…' : status}</div>}
+      {error && <div role="alert" className="notice error">{error}</div>}
+      {calendarVisible && (
         <>
-          <section className="ferie-card month-banner">
-            <div className="month-banner-grid">
-              <div className="control">
-                <label>Mese</label>
-                <select className="select" value={monthIndex} onChange={(e) => setMonthIndex(Number(e.target.value))}>
-                  {MONTHS.map((month, idx) => <option key={month} value={idx}>{month}</option>)}
+          <div className="period">
+            <div className="date-nav">
+              <div className="month-title">
+                <label>{MONTHS[monthIndex]}<Icon name="down" />
+                  <select aria-label="Mese" value={monthIndex} onChange={e => setMonthIndex(Number(e.target.value))}>
+                    {MONTHS.map((name, i) => <option key={name} value={i}>{name}</option>)}
+                  </select>
+                </label>
+                <input aria-label="Anno" inputMode="numeric" type="number" key={year} defaultValue={year} min="1000" max="9999"
+                  onKeyDown={e => { if (e.key === 'Enter') e.target.blur() }}
+                  onBlur={e => {
+                    const value = e.target.valueAsNumber
+                    if (Number.isInteger(value) && value >= 1000 && value <= 9999) setYear(value)
+                    else e.target.value = year
+                  }} />
+              </div>
+              <div className="arrows no-print">
+                <button className="tool" aria-label="Mese precedente" onClick={prevMonth}><Icon name="left" /></button>
+                <button className="tool" onClick={() => {
+                  const date = new Date()
+                  setYear(date.getFullYear())
+                  setMonthIndex(date.getMonth())
+                  setJump(v => v + 1)
+                }}>Oggi</button>
+                <button className="tool" aria-label="Mese successivo" onClick={nextMonth}><Icon name="right" /></button>
+              </div>
+            </div>
+            <div className="tools actions no-print">
+              {phone ? (
+                <div className="density" role="group" aria-label="Vista">
+                  <button aria-pressed={!individual} onClick={() => setPersonal(false)}><Icon name="grid" />7 giorni</button>
+                  <button aria-pressed={individual} disabled={!hasRows} onClick={() => showPersonalMonth()}><Icon name="detail" />Mese</button>
+                </div>
+              ) : (
+                <div className="density" role="group" aria-label="Vista">
+                  <button aria-pressed={compactView} onClick={() => setCompactView(true)}><Icon name="grid" />Compatta</button>
+                  <button aria-pressed={!compactView} onClick={() => setCompactView(false)}><Icon name="detail" />Dettagliata</button>
+                </div>
+              )}
+              {phone && <button className="tool" aria-expanded={legendOpen} onClick={() => setLegendOpen(v => !v)}><Icon name="info" />Legenda</button>}
+              <button aria-label="Stampa mese" className="tool print" title="Stampa tutti i reparti" onClick={openPrintView}><Icon name="print" />{!phone && "Stampa mese"}</button>
+            </div>
+          </div>
+          <section className="ferie-card planner">
+            <div className="bar no-print">
+              {individual ? (
+                <select className="person" aria-label="Dipendente" value={String(person.id)} onChange={e => setSelectedId(e.target.value)}>
+                  {DEPARTMENTS.map(dep => grouped[dep].length > 0 && (
+                    <optgroup label={titleCase(dep)} key={dep}>
+                      {grouped[dep].map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
+                    </optgroup>
+                  ))}
                 </select>
-              </div>
-
-              <div className="control">
-                <label>Anno</label>
-                <input className="input" type="number" value={year} onChange={(e) => setYear(Number(e.target.value) || now.getFullYear())} />
-              </div>
-
-              <div className="month-current">
-                <div className="month-current-label">Mese corrente</div>
-                <div className="month-current-value">{MONTHS[monthIndex]}</div>
-              </div>
-
-              <div className="control">
-                <label>Visualizzazione</label>
-                <div className="month-current">
-                  <div className="month-current-label">Stato visuale</div>
-                  <div className="month-current-value" style={{ fontSize: 18 }}>{compactView ? 'Compatta' : 'Dettagliata'}</div>
-                </div>
-              </div>
-
-              <div className="control">
-                <label>&nbsp;</label>
-                <button className="button secondary" onClick={prevMonth}>← Mese prec.</button>
-              </div>
-
-              <div className="control">
-                <label>&nbsp;</label>
-                <button className="button secondary" onClick={nextMonth}>Mese succ. →</button>
-              </div>
+              ) : filters}
+              {individual && (search || departmentFilter !== 'TUTTI') &&
+                <button className="tool" onClick={() => { setSelectedId(String(person.id)); setSearch(''); setDepartmentFilter('TUTTI') }}>Tutti</button>}
             </div>
-          </section>
-
-          <section className="ferie-card legend-card">
-            <div className="legend-top">
-              <div className="legend-row">
-                {Object.entries(CODE_LABELS).filter(([code]) => code).map(([code, label]) => (
-                  <span key={code} className={`legend-chip ${getCodeClass(code)}`}>
-                    <strong>{code}</strong> {label}
-                  </span>
-                ))}
-                <span className="legend-chip">
-                  <strong>●</strong> Nota presente
-                </span>
-                <span className="legend-chip is-rest-day">
-                  <strong>Riposo / chiusura standard</strong> evidenziato nel calendario
-                </span>
-                <span className="legend-chip red-date-legend">
-                  <strong>Data Rossa</strong> ferie/permessi non richiedibili
-                </span>
-              </div>
+            <div className={'key' + (legendOpen ? ' expanded' : '')}>
+              {Object.entries(CODE_LABELS).filter(([code]) => code).map(([code, label]) =>
+                <span key={code}><b className={getCodeClass(code)}>{code}</b>{label}</span>)}
+              <span><b className="rest" />Riposo standard</span>
+              <span><b className="blocked" />Data rossa · ferie e permessi non richiedibili</span>
+              <span><i className="dot" />Nota</span>
             </div>
-          </section>
-
-          <section className="ferie-card calendar-actions">
-            <button className="button highlight" style={{ width: 'auto' }} onClick={() => setCompactView((v) => !v)}>
-              {compactView ? 'Vista dettagliata' : 'Vista compatta'}
-            </button>
-            <button className="button secondary" style={{ width: 'auto' }} onClick={openPrintView}>
-              Stampa mese
-            </button>
-          </section>
-
-          {error ? <div className="notice error">{error}</div> : null}
-          {saving ? <div className="notice">Sto salvando la modifica. Ora il salvataggio non ricarica più tutto l’anno dopo ogni clic.</div> : null}
-
-          {employees.length === 0 && !loading && !error ? (
-            <div className="notice">Non risultano dipendenti caricati nella tabella <strong>employees</strong>.</div>
-          ) : null}
-
-          {DEPARTMENTS.map((department) => {
-            const rows = grouped[department] || []
-            if (!rows.length) return null
-            return (
-              <section key={department} className="ferie-card section-card">
-                <div className="section-head">
-                  <div>
-                    <h2>{department}</h2>
-                    <div className="section-meta">{rows.length} dipendenti</div>
-                  </div>
-                  {isAdmin ? <div className="section-meta">Modifica attiva · tocca una cella per aprire l’editor rapido</div> : null}
-                </div>
-
-                <div className="table-wrap">
-                  <table className="table">
-                    <thead>
-                      <tr>
-                        <th className="name-cell-head">Dipendente</th>
-                        {monthDays.map((date) => {
-                          const dateKey = fmtDateKey(date)
-                          const redClass = isRedDate(dateKey) ? ' red-date-head' : ''
-                          return (
-                            <th key={dateKey} className={`day-head${redClass}`}>
-                              <span className="day-num">{date.getDate()}</span>
-                              <span className="day-name">{WEEKDAYS[date.getDay()]}</span>
-                            </th>
-                          )
-                        })}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((employee) => (
-                        <tr key={employee.id}>
-                          <td
-                            className="name-cell"
-                            title={employee.name}
-                            style={{ fontSize: getNameFontSize(employee.name, compactView) }}
-                          >
-                            {employee.name}
-                          </td>
-                          {monthDays.map((date, dayIndex) => {
-                            const dateKey = fmtDateKey(date)
-                            const entry = getEntry(employee.id, dateKey)
-                            const restDayClass = isEmployeeRestDay(employee, date) ? 'is-rest-day' : ''
-                            const redDateClass = isRedDate(dateKey) ? 'is-red-date' : ''
-                            const noteTitle = entry.note ? `Nota: ${entry.note}` : ''
-                            const currentCode = normalizeCode(entry.code)
-                            const prevCode = dayIndex > 0 ? normalizeCode(getEntry(employee.id, fmtDateKey(monthDays[dayIndex - 1])).code) : ''
-                            const nextCode = dayIndex < monthDays.length - 1 ? normalizeCode(getEntry(employee.id, fmtDateKey(monthDays[dayIndex + 1])).code) : ''
-                            const ferieLinkClass = currentCode === 'F'
-                              ? ` vacation-fill${prevCode === 'F' ? ' cell-link-left' : ''}${nextCode === 'F' ? ' cell-link-right' : ''} vacation-strong vacation-join-shadow`
-                              : ''
-                            const buttonClass = `cell-button ${getCodeClass(entry.code)}${ferieLinkClass}`
-                            return (
-                              <td key={dateKey} className={`${restDayClass} ${redDateClass}`.trim()}>
-                                <div className="cell-wrap" title={noteTitle}>
-                                  {isAdmin ? (
-                                    <button
-                                      className={buttonClass}
-                                      onClick={() => openEditor(employee, date)}
-                                      disabled={saving}
-                                    >
-                                      {entry.code || '·'}
-                                      {entry.note ? <span className="note-dot" /> : null}
-                                      {entry.note ? <span className="note-mobile-badge">N</span> : null}
-                                    </button>
-                                  ) : (
-                                    <button
-                                      className={buttonClass}
-                                      onClick={() => openViewer(employee, date)}
-                                    >
-                                      {entry.code || '·'}
-                                      {entry.note ? <span className="note-dot" /> : null}
-                                      {entry.note ? <span className="note-mobile-badge">N</span> : null}
-                                    </button>
-                                  )}
-                                </div>
-                              </td>
-                            )
-                          })}
-                        </tr>
+            {individual ? (
+              <div className="personal">
+                {['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(name => <small key={name}>{name}</small>)}
+                {days.map(({ date, key, classes, red, dateLabel }, i) => {
+                  const entry = getEntry(person.id, key)
+                  const rest = isEmployeeRestDay(person, date)
+                  return (
+                    <button key={key} className={classes + (rest ? ' rest' : '')} disabled={isAdmin && saving}
+                      style={i === 0 ? { gridColumnStart: (date.getDay() + 6) % 7 + 1 } : undefined}
+                      aria-label={dayLabel(person, dateLabel, entry, rest, red)}
+                      onClick={() => isAdmin ? openEditor(person, date) : openViewer(person, date)}>
+                      <span>{date.getDate()}</span>
+                      <b className={getCodeClass(entry.code)}>{normalizeCode(entry.code)}</b>
+                      {entry.note && <i className="dot" />}
+                    </button>
+                  )
+                })}
+              </div>
+            ) : hasRows ? (
+              <div className="scroll" ref={calendarRef} role="region" aria-label="Calendario mensile" tabIndex={0}>
+                <table className="plan" aria-label={MONTHS[monthIndex] + ' ' + year}>
+                  <thead>
+                    <tr>
+                      <th className="frozen" scope="col">
+                        {phone ? <div className="week-nav">
+                          <button aria-label="Indietro di 7 giorni" onClick={() => moveWeek(-1)}><Icon name="left" /></button>
+                          <button aria-label="Avanti di 7 giorni" onClick={() => moveWeek(1)}><Icon name="right" /></button>
+                        </div> : 'Dipendente'}
+                      </th>
+                      {days.map(({ date, key, classes, today, red }) => (
+                        <th key={key} scope="col" className={classes} aria-current={today ? 'date' : undefined}
+                          title={red ? getRedDateInfo(key)?.label || 'Data rossa' : undefined}>
+                          <small>{WEEKDAYS[date.getDay()]}</small>
+                          <span>{date.getDate()}</span>
+                        </th>
                       ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            )
-          })}
+                    </tr>
+                  </thead>
+                  {DEPARTMENTS.map(dep => {
+                    const rows = grouped[dep]
+                    if (!rows.length) return null
+                    return (
+                      <tbody key={dep}>
+                        <tr className="group">
+                          <th scope="rowgroup" colSpan={days.length + 1}>
+                            <div><Icon name={dep} />{titleCase(dep)} <span>{rows.length}</span></div>
+                          </th>
+                        </tr>
+                        {rows.map(employee => (
+                          <tr key={employee.id}>
+                            <th className="frozen" scope="row" title={employee.name}>
+                              {phone ? <button className="pick-name" aria-label={'Mese di ' + employee.name}
+                                onClick={() => showPersonalMonth(employee.id)}>{employee.name}</button> : employee.name}
+                            </th>
+                            {days.map(({ date, key, classes, red, dateLabel }, i) => {
+                              const entry = getEntry(employee.id, key)
+                              const rest = isEmployeeRestDay(employee, date)
+                              const code = normalizeCode(entry.code)
+                              const linked = delta => code === 'F' && days[i + delta] &&
+                                normalizeCode(getEntry(employee.id, days[i + delta].key).code) === 'F'
+                              const label = dayLabel(employee, dateLabel, entry, rest, red)
+                              return (
+                                <td key={key} className={classes + (rest ? ' rest' : '')}>
+                                  <button className={['day', getCodeClass(code), linked(-1) && 'join-left', linked(1) && 'join-right'].filter(Boolean).join(' ')}
+                                    title={entry.note ? label + ' · ' + entry.note : label} aria-label={label}
+                                    disabled={isAdmin && saving}
+                                    onClick={() => isAdmin ? openEditor(employee, date) : openViewer(employee, date)}>
+                                    {code}
+                                    {entry.note && <i className="dot" />}
+                                  </button>
+                                </td>
+                              )
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    )
+                  })}
+                </table>
+              </div>
+            ) : !error && (
+              <div className="empty-state">{loading ? 'Caricamento…' : employees.length ? 'Nessun dipendente trovato.' : 'Nessun dipendente disponibile.'}
+                {(search || departmentFilter !== 'TUTTI') && <button className="tool" onClick={() => { setSearch(''); setDepartmentFilter('TUTTI') }}>Azzera filtri</button>}
+              </div>
+            )}
+          </section>
         </>
-      ) : null}
+      )}
+      {isAdmin && activeAdminView === 'balances' && <div className="bar no-print">{filters}</div>}
 
       {isAdmin && activeAdminView === 'employees' ? (
         <>
           <section className="ferie-card legend-card no-print">
             <div className="list-actions">
               <div className="legend-row">
-                <span className="legend-chip">Modifica intuitiva dei dipendenti</span>
+                <span className="legend-chip">Gestione staff</span>
                 <span className="legend-chip">Riposi individuali storici: 11/05/2026–15/09/2026</span>
-                <span className="legend-chip">Meglio disattivare che cancellare</span>
+
               </div>
               <button className="button green" style={{ width: 'auto' }} onClick={openNewEmployeeModal}>
                 Nuovo dipendente
@@ -2182,7 +1973,6 @@ export default function App() {
             </div>
           </section>
 
-          {error ? <div className="notice error">{error}</div> : null}
 
           <section className="ferie-card section-card">
             <div className="section-head">
@@ -2248,7 +2038,6 @@ export default function App() {
             </div>
           </section>
 
-          {error ? <div className="notice error">{error}</div> : null}
 
           <section className="ferie-card section-card">
             <div className="section-head">
@@ -2332,7 +2121,7 @@ export default function App() {
                   />
                   Solo anomalie
                 </label>
-                <span className="legend-chip">Residui e proiezioni ragionati in giorni</span>
+                <span className="legend-chip">Saldi in giorni</span>
               </div>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <button className="button secondary" style={{ width: 'auto' }} onClick={copyPreviousYearInEmptyFields} disabled={saving}>
@@ -2345,7 +2134,6 @@ export default function App() {
             </div>
           </section>
 
-          {error ? <div className="notice error">{error}</div> : null}
 
           <section className="ferie-card section-card">
             <div className="section-head">
@@ -2655,15 +2443,6 @@ export default function App() {
           </div>
         </div>
       ) : null}
-    </div>
-  )
-}
-
-function MiniStat({ label, value }) {
-  return (
-    <div className="mini-stat">
-      <div className="mini-stat-label">{label}</div>
-      <div className="mini-stat-value">{value}</div>
     </div>
   )
 }
